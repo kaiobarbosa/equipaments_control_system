@@ -1,4 +1,4 @@
-pub fn verify_user_cpf(cpf: &str) -> bool {
+pub fn cpf_validation(cpf: &str) -> bool {
     let cpf = cpf.replace(".", "").replace("-", "");
     if cpf.len() != 11 {
         return false;

@@ -1,14 +1,7 @@
-use axum::{routing::post, Json, Router};
-use serde_json::Value;
+use axum::{routing::post, Router};
 
-use crate::domain::user::use_case::create_user_use_case;
-
-async fn create_user(Json(user): Json<Value>) -> Json<Value> {
-    create_user_use_case::create_user_use_case(Json(user))
-}
-
+use super::create_user_handler::create_user_handler;
 
 pub fn create_user_router() -> Router {
-    Router::new()
-    .route("/users/create",post(create_user))
+    Router::new().route("/user/create", post(create_user_handler))
 }
