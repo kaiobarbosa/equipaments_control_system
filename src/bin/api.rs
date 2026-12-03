@@ -1,13 +1,11 @@
-use sisgemat::infrastructure::database::postgres::connection::conector;
+use sisgemat::presentation::http::user::create_user_route::create_user_router;
 
 #[tokio::main]
 async fn main() {
-    let pool = conector().await;
+    let app = create_user_router();
 
-    sqlx::query("SELECT 1")
-        .execute(&pool)
-        .await
-        .expect("Falha ao executar o teste de conexao com o banco de dados");
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await.unwrap();
+    println!("api ouvindo em http://127.0.0.1:3000");
+    axum::serve(listener, app).await.unwrap();
 
-    println!("banco conectado");
 }
