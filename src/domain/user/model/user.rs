@@ -43,13 +43,11 @@ impl User {
             return Err(UserError::EmptyName);
         }
 
-        // Guarda só os dígitos do CPF (a formatação é papel da apresentação)
         let cpf = normalize_cpf(&input.cpf)?;
         if !cpf_validation(&cpf) {
             return Err(UserError::InvalidCpf);
         }
 
-        // E-mail e telefone são opcionais: só validam se vierem preenchidos
         let email = clean(input.email).map(|e| e.to_lowercase());
         if let Some(email) = &email {
             if !email_validation(email) {
@@ -90,15 +88,12 @@ impl User {
     pub fn role(&self) -> &Role { &self.role }
 }
 
-/// Texto vazio ou só com espaços vira None.
 fn clean(value: Option<String>) -> Option<String> {
     value
         .map(|v| v.trim().to_string())
         .filter(|v| !v.is_empty())
 }
 
-/// Aceita só dígitos, '.' e '-'. Devolve apenas os dígitos.
-/// Isso evita que letras cheguem ao cpf_validation e causem panic.
 fn normalize_cpf(raw: &str) -> Result<String, UserError> {
     let raw = raw.trim();
     if !raw.chars().all(|c| c.is_ascii_digit() || c == '.' || c == '-') {
